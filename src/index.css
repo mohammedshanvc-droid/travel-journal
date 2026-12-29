@@ -1,34 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+@import "tailwindcss";
 
-:root {
-  --bg: #f5f8f7;
-  --surface: #ffffff;
-  --text: #16302d;
-  --primary: #0f5c55;
-  --on-primary: #ffffff;
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 32px;
+:root { --bg: #f5f8f7; --surface: #fff; --text: #16302d; --primary: #0f5c55; --on-primary: #fff; }
+[data-theme='dark'] { --bg: #0f1a19; --surface: #182725; --text: #e8f1ef; --primary: #5cc4b6; --on-primary: #0f1a19; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --font-sans: Inter, sans-serif;
+  --font-heading: 'Playfair Display', serif;
 }
 
-[data-theme='dark'] {
-  --bg: #0f1a19;
-  --surface: #182725;
-  --text: #e8f1ef;
-  --primary: #5cc4b6;
-  --on-primary: #0f1a19;
+@layer base {
+  body { @apply bg-bg text-ink font-sans; }
+  h1 { @apply font-heading text-3xl; }
+  main { @apply p-4; }
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, sans-serif; }
-h1, h2, h3 { font-family: 'Playfair Display', serif; }
-main { padding: var(--space-3) var(--space-2); }
-button {
-  padding: var(--space-1) var(--space-2);
-  border: 0; border-radius: 8px; cursor: pointer;
-  background: var(--primary); color: var(--on-primary);
-  font: inherit; transition: opacity 0.2s;
+@layer components {
+  .btn { @apply rounded-lg bg-primary px-4 py-2 text-on-primary cursor-pointer transition hover:opacity-85 active:opacity-70 focus-visible:outline-2; }
 }
-button:hover { opacity: 0.85; }
-button:active { opacity: 0.7; }
-button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
