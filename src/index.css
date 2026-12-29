@@ -1,25 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap');
 @import "tailwindcss";
 
-:root { --bg: #f5f8f7; --surface: #fff; --text: #16302d; --primary: #0f5c55; --on-primary: #fff; }
-[data-theme='dark'] { --bg: #0f1a19; --surface: #182725; --text: #e8f1ef; --primary: #5cc4b6; --on-primary: #0f1a19; }
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-ink: var(--text);
-  --color-primary: var(--primary);
-  --color-on-primary: var(--on-primary);
-  --font-sans: Inter, sans-serif;
-  --font-heading: 'Playfair Display', serif;
-}
-
-@layer base {
-  body { @apply bg-bg text-ink font-sans; }
-  h1 { @apply font-heading text-3xl; }
-  main { @apply p-4; }
-}
-
-@layer components {
-  .btn { @apply rounded-lg bg-primary px-4 py-2 text-on-primary cursor-pointer transition hover:opacity-85 active:opacity-70 focus-visible:outline-2; }
+@theme {
+  --color-mist: #eef3f1;
+  --color-ink: #132a2f;
+  --color-teal: #0f6e6a;
+  --color-marigold: #f2a93b;
+  --font-head: "Young Serif", serif;
+  --font-body: "Figtree", sans-serif;
 }

@@ -2,10 +2,11 @@ import { Link } from 'react-router-dom'
 
 export default function NotFound() {
   return (
-    <div className="text-center">
-      <h1>404</h1>
-      <p>Looks like you wandered off the map.</p>
-      <Link to="/">Back to home</Link>
+    <div className="py-16 text-center">
+      <h1 className="font-head text-3xl">This page is off the map</h1>
+      <Link to="/" className="mt-4 inline-block underline hover:text-teal">
+        Back to my trips
+      </Link>
     </div>
   )
 }

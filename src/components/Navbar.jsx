@@ -1,15 +1,35 @@
-const linkStyle = ({ isActive }) =>
-  `transition hover:text-primary active:opacity-70 ${isActive ? 'font-semibold text-primary' : ''}`
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { useTheme } from '../context/ThemeContext.jsx'
 
-return (
-  <nav className="flex flex-wrap items-center justify-between bg-surface p-4">
-    <Link to="/" onClick={close} className="text-xl font-semibold hover:text-primary">Travel Journal</Link>
-    <button className="btn sm:hidden" aria-label="Menu" aria-expanded={open}
-      onClick={() => setOpen(!open)}>☰</button>
-    <div className={`${open ? 'flex' : 'hidden'} w-full flex-col items-center gap-4 pt-4 sm:flex sm:w-auto sm:flex-row sm:pt-0`}>
-      <NavLink to="/" onClick={close} className={linkStyle}>Home</NavLink>
-      <NavLink to="/add" onClick={close} className={linkStyle}>Add Trip</NavLink>
-      <button className="btn" onClick={toggleTheme}>{theme === 'light' ? 'Dark' : 'Light'} mode</button>
-    </div>
-  </nav>
-)
+const linkClass = ({ isActive }) =>
+  `border-b-4 transition hover:border-marigold ${isActive ? 'border-marigold' : 'border-transparent'}`
+
+const buttonClass =
+  'cursor-pointer rounded-lg border-2 border-teal px-4 py-1 transition hover:bg-teal hover:text-white active:scale-95'
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+  const { theme, toggleTheme } = useTheme()
+  const close = () => setOpen(false)
+
+  return (
+    <header className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 dark:bg-white/10">
+      <Link to="/" onClick={close} className="font-head text-2xl">
+        Travel Journal
+      </Link>
+
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className={`${buttonClass} sm:hidden`}>
+        Menu
+      </button>
+
+      <nav className={`${open ? 'flex' : 'hidden'} w-full flex-col items-start gap-4 sm:flex sm:w-auto sm:flex-row sm:items-center`}>
+        <NavLink to="/" end onClick={close} className={linkClass}>Home</NavLink>
+        <NavLink to="/add" onClick={close} className={linkClass}>Add trip</NavLink>
+        <button onClick={toggleTheme} className={buttonClass}>
+          {theme === 'light' ? 'Dark mode' : 'Light mode'}
+        </button>
+      </nav>
+    </header>
+  )
+}
