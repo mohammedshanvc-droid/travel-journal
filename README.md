@@ -1,16 +1,43 @@
-# React + Vite
+# Travel Journal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React app to record trips with photos and stories.
 
-Currently, two official plugins are available:
+## Features
+- Add, view, edit and delete trips, with a delete confirmation
+- Form validation and toast messages
+- Photo upload or image links
+- Photo gallery with a large view
+- Grid and timeline views
+- Search and category filter
+- Sliding banner of places in India
+- Light and dark themes
+- Responsive design with a mobile menu
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies
+React, Vite, Tailwind CSS, React Router, Context API, Redux Toolkit
 
-## React Compiler
+## How to run
+```bash
+git clone https://github.com/mohammedshanvc-droid/travel-journal.git
+cd travel-journal
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## State management
+- **Redux Toolkit** stores the trips, which several pages read, add, edit and delete.
+- **Context API** shares the theme and toast messages across the app.
 
-## Expanding the ESLint configuration
+## Project structure
+```
+src/
+  components/   reusable UI
+  context/      theme and toast
+  data/         sample trips
+  features/     Redux store and slice
+  pages/        route pages
+public/images/  banner and trip photos
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Note
+Added trips reset when the page is refreshed, as there is no database.
