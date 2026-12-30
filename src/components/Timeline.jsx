@@ -7,7 +7,7 @@ export default function Timeline({ trips }) {
     <ol className="mt-6 ml-2 border-l-4 border-teal">
       {sorted.map((trip) => (
         <li key={trip.id} className="relative pb-8 pl-6">
-          <span className="absolute -left-[10px] top-2 size-4 rounded-full bg-marigold" />
+          <span className="absolute -left-2.5 top-2 size-4 rounded-full bg-marigold" />
           <div className="max-w-md">
             <TripCard trip={trip} />
           </div>

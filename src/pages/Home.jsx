@@ -5,7 +5,7 @@ import TripCard from '../components/TripCard.jsx'
 import Timeline from '../components/Timeline.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import CategoryFilter from '../components/CategoryFilter.jsx'
-
+import TripRow from '../components/TripRow.jsx'
 const button = 'cursor-pointer rounded-full border border-teal/40 px-5 py-2 transition hover:bg-teal/10 active:scale-95'
 
 export default function Home() {
@@ -68,19 +68,24 @@ export default function Home() {
       ) : results.length === 0 ? (
         <p className="mt-12 text-center">No trips match. Try another search or press Clear.</p>
       ) : view === 'grid' ? (
-        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((trip, i) => (
-            <div key={trip.id} className="motion-safe:animate-rise" style={{ animationDelay: `${i * 120}ms` }}>
-              <TripCard trip={trip} />
-            </div>
-          ))}
+        <div>
+          <p className="mt-8 text-sm font-semibold text-teal dark:text-marigold">
+            Showing {results.length} of {trips.length} trips
+          </p>
+          <div className="mt-4 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+  {results.map((trip, i) => (
+    <div key={trip.id} className="motion-safe:animate-rise" style={{ animationDelay: `${i * 80}ms` }}>
+      <TripCard trip={trip} />
+    </div>
+  ))}
+</div>
         </div>
       ) : (
         <Timeline trips={results} />
       )}
 
       <footer className="mt-20 border-t border-teal/20 py-8 text-center text-sm opacity-70">
-        🌿 Travel Journal. Made with React.
+        🌿 Safar Diaries. Made with React.
       </footer>
     </>
   )

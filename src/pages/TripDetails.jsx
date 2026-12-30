@@ -39,7 +39,7 @@ export default function TripDetails() {
       </div>
 
       <header className="relative overflow-hidden rounded-3xl text-white">
-        <TripImage src={trip.coverImage} alt={trip.title} className="h-[420px] w-full md:h-[540px]" />
+        <TripImage src={trip.coverImage} alt={trip.title} className="h-105 w-full md:h-135" />
         <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-black/80 via-black/10 to-transparent p-6 md:p-10">
           <p className="text-marigold" aria-label={`Rated ${trip.rating} out of 5`}>
             {'★'.repeat(trip.rating)}{'☆'.repeat(5 - trip.rating)}
@@ -57,7 +57,7 @@ export default function TripDetails() {
           </div>
         ))}
       </dl>
-
+-
       <section className={`${card} mt-6 md:p-10`}>
         <h2 className="font-head text-2xl">The story</h2>
         <p className="mt-3 max-w-3xl text-lg leading-relaxed whitespace-pre-line">{trip.story}</p>

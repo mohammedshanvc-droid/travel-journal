@@ -17,7 +17,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-white/30 bg-white/40 shadow-sm backdrop-blur-lg dark:border-white/10 dark:bg-ink/40">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 p-4">
         <Link to="/" onClick={close} className="font-head text-2xl">
-          Travel Journal
+          Safar Diaries
         </Link>
 
         <button onClick={() => setOpen(!open)} aria-expanded={open} className={`${buttonClass} sm:hidden`}>
