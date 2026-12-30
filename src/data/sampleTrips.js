@@ -1,7 +1,7 @@
 const trip = (key, title, place, country, startDate, endDate, category, rating, story) => ({
   id: key, title, place, country, startDate, endDate, category, rating, story,
-  coverImage: `/images/${key}.jpg`,
-  gallery: [`/images/${key}-1.jpg`, `/images/${key}-2.jpg`, `/images/${key}-3.jpg`],
+  coverImage: `/images/${key}/${key}.jpg`,
+  gallery: [`/images/${key}/${key}-1.jpg`, `/images/${key}/${key}-2.jpg`, `/images/${key}/${key}-3.jpg`],
 })
 
 export const sampleTrips = [
@@ -13,7 +13,7 @@ export const sampleTrips = [
     'We walked through green tea gardens and visited Eravikulam National Park to see the Nilgiri tahr.'),
   trip('goa', 'Beach Days in Goa', 'Goa', 'India', '2026-01-08', '2026-01-12', 'Beach', 4,
     'We relaxed on Palolem beach, ate fresh seafood and explored the old churches.'),
-  trip('mumbai', 'City Lights of Mumbai', 'Mumbai', 'India', '2026-02-20', '2026-02-23', 'City', 4,
+  trip('mumbai', 'Days in Mumbai', 'Mumbai', 'India', '2026-02-20', '2026-02-23', 'City', 4,
     'We saw the Gateway of India and ended each evening on Marine Drive.'),
   trip('rishikesh', 'Rafting in Rishikesh', 'Rishikesh', 'India', '2025-11-05', '2025-11-08', 'Adventure', 4,
     'We went rafting on the Ganga, crossed the hanging bridge and sat by a campfire.'),

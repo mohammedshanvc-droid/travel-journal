@@ -9,7 +9,11 @@ import { useToast } from '../context/ToastContext.jsx'
 const formatDate = (date) =>
   new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
+
+
+
 const button = 'cursor-pointer rounded-full px-4 py-2 text-center text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-marigold active:scale-95'
+
 
 export default function TripCard({ trip }) {
   const [confirming, setConfirming] = useState(false)

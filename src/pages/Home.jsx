@@ -36,7 +36,7 @@ export default function Home() {
     <>
       <Hero />
 
-      <dl className="relative z-10 mx-4 -mt-4 grid grid-cols-3 divide-x divide-teal/20 rounded-2xl bg-white py-5 text-center shadow-xl md:mx-24 dark:bg-ink">
+      <dl className="motion-safe:animate-rise relative z-10 mx-4 -mt-4 grid grid-cols-3 divide-x divide-teal/20 rounded-2xl bg-white py-5 text-center shadow-xl md:mx-24 dark:bg-ink">
         {stats.map(([label, value]) => (
           <div key={label} className="flex flex-col-reverse">
             <dt className="text-sm opacity-70">{label}</dt>
@@ -55,7 +55,7 @@ export default function Home() {
         </button>
       </div>
 
-      <div className="mt-6 space-y-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-white/10">
+      <div className="motion-safe:animate-rise mt-6 space-y-4 rounded-2xl bg-white p-4 shadow-sm dark:bg-white/10">
         <div className="flex flex-wrap items-end gap-3">
           <SearchBar value={search} onChange={setSearch} />
           <button onClick={clear} className={button}>Clear</button>
@@ -69,7 +69,11 @@ export default function Home() {
         <p className="mt-12 text-center">No trips match. Try another search or press Clear.</p>
       ) : view === 'grid' ? (
         <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {results.map((trip) => <TripCard key={trip.id} trip={trip} />)}
+          {results.map((trip, i) => (
+            <div key={trip.id} className="motion-safe:animate-rise" style={{ animationDelay: `${i * 120}ms` }}>
+              <TripCard trip={trip} />
+            </div>
+          ))}
         </div>
       ) : (
         <Timeline trips={results} />
