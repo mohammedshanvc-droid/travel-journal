@@ -8,9 +8,9 @@ export default function SplashScreen({ onDone }) {
 
   useEffect(() => {
     const timers = [
-      setTimeout(() => setLoading(true), 100),
-      setTimeout(() => setOpen(true), 2200),
-      setTimeout(() => onDone(false), 3200),
+      setTimeout(() => setLoading(true), 1000),
+      setTimeout(() => setOpen(true), 5000),
+      setTimeout(() => onDone(false), 3500),
     ]
     return () => timers.forEach(clearTimeout)
   }, [onDone])

@@ -85,7 +85,7 @@ export default function Home() {
       )}
 
       <footer className="mt-20 border-t border-teal/20 py-8 text-center text-sm opacity-70">
-        🌿 Safar Diaries. Made with React.
+        🌿 Safar Diaries. keep memories 
       </footer>
     </>
   )
