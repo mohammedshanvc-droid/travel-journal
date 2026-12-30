@@ -5,7 +5,8 @@ import TripCard from '../components/TripCard.jsx'
 import Timeline from '../components/Timeline.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import CategoryFilter from '../components/CategoryFilter.jsx'
-import TripRow from '../components/TripRow.jsx'
+
+
 const button = 'cursor-pointer rounded-full border border-teal/40 px-5 py-2 transition hover:bg-teal/10 active:scale-95'
 
 export default function Home() {

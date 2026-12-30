@@ -2,7 +2,7 @@ import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import TripForm from '../components/TripForm.jsx'
 import { addTrip } from '../features/tripsSlice.js'
-
+import { useToast } from '../context/ToastContext.jsx'
 export default function AddTrip() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
