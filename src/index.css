@@ -10,8 +10,9 @@
   --color-marigold: #a7e3bd;
   --font-head: "Young Serif", serif;
   --font-body: "Figtree", sans-serif;
-  --animate-enter: enter 0.6s ease-out backwards;
-  --animate-enter: enter 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-rise: rise 0.7s ease-out backwards;
+  --animate-from-right: from-right 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-from-left: from-left 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 
   @keyframes rise {
     from {
@@ -20,11 +21,17 @@
     }
   }
 
-  @keyframes enter {
+  @keyframes from-right {
     from {
       opacity: 0;
-      transform: translateY(32px) scale(0.97);
-      filter: blur(10px);
+      transform: translateX(60px) scale(0.94);
+    }
+  }
+
+  @keyframes from-left {
+    from {
+      opacity: 0;
+      transform: translateX(-60px) scale(0.94);
     }
   }
 }

@@ -6,7 +6,7 @@ import Modal from './Modal.jsx'
 import { deleteTrip } from '../features/tripsSlice.js'
 import { useToast } from '../context/ToastContext.jsx'
 
-const action = 'cursor-pointer underline-offset-4 transition hover:underline active:opacity-60'
+const action = 'cursor-pointer rounded-full px-3 py-1 transition hover:bg-white/25 active:scale-95'
 
 const formatDate = (date) =>
   new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -22,31 +22,29 @@ export default function TripCard({ trip }) {
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-teal/25 bg-white shadow-sm transition hover:border-teal hover:shadow-lg dark:bg-white/10">
-  <Link to={`/trip/${trip.id}`} className="block overflow-hidden">
-    <TripImage src={trip.coverImage} alt={trip.title} className="aspect-4/3 w-full transition duration-700 group-hover:scale-105" />
-  </Link>
+    <article className="group relative aspect-7/10 -rotate-1 overflow-hidden rounded-3xl border-6 border-white text-white shadow-lg transition duration-300 hover:rotate-0 hover:shadow-2xl [:nth-child(even)>&]:rotate-1 [:nth-child(even)>&]:hover:rotate-0">
+      <TripImage src={trip.coverImage} alt={trip.title} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-110" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
 
-  <div className="flex flex-1 flex-col p-4">
-    <div className="flex justify-between gap-3">
-      <h3 className="font-head text-xl">{trip.title}</h3>
-      <span className="shrink-0" aria-label={`Rated ${trip.rating} out of 5`}>★ {trip.rating}.0</span>
-    </div>
-    <p className="opacity-70">{trip.place}, {trip.country} · {trip.category}</p>
-    <p className="text-sm opacity-70">{formatDate(trip.startDate)} to {formatDate(trip.endDate)}</p>
+      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-ink">{trip.category}</span>
+      <span className="absolute right-3 top-3 rounded-full bg-black/50 px-3 py-1 text-sm" aria-label={`Rated ${trip.rating} out of 5`}>★ {trip.rating}</span>
 
-    <div className="mt-auto pt-4">
-      <div className="flex gap-5 border-t border-teal/20 pt-3 text-sm font-semibold">
-        <Link to={`/trip/${trip.id}`} className={`${action} text-teal dark:text-marigold`}>View</Link>
-        <Link to={`/edit/${trip.id}`} className={action}>Edit</Link>
-        <button onClick={() => setConfirming(true)} className={`${action} ml-auto text-red-600 dark:text-red-300`}>Delete</button>
+      <div className="absolute inset-x-0 bottom-0 p-4">
+        <Link to={`/trip/${trip.id}`}>
+          <h3 className="font-head text-2xl hover:underline">{trip.title}</h3>
+        </Link>
+        <p>{trip.place}, {trip.country}</p>
+        <p className="text-xs opacity-80">{formatDate(trip.startDate)} to {formatDate(trip.endDate)}</p>
+        <div className="mt-3 flex justify-between border-t border-white/30 pt-2 text-sm font-semibold">
+          <Link to={`/trip/${trip.id}`} className={action}>View</Link>
+          <Link to={`/edit/${trip.id}`} className={action}>Edit</Link>
+          <button onClick={() => setConfirming(true)} className={`${action} text-red-300`}>Delete</button>
+        </div>
       </div>
-    </div>
-  </div>
 
-  {confirming && (
-    <Modal message={`Delete "${trip.title}"?`} onConfirm={handleDelete} onCancel={() => setConfirming(false)} />
-  )}
-</article>
+      {confirming && (
+        <Modal message={`Delete "${trip.title}"?`} onConfirm={handleDelete} onCancel={() => setConfirming(false)} />
+      )}
+    </article>
   )
 }
