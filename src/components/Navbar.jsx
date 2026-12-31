@@ -26,7 +26,7 @@ export default function Navbar() {
 
         <nav className={`${open ? 'flex' : 'hidden'} w-full flex-col items-start gap-2 sm:flex sm:w-auto sm:flex-row sm:items-center`}>
           <NavLink to="/" end onClick={close} className={linkClass}>Home</NavLink>
-          <NavLink to="/add" onClick={close} className={linkClass}>Add trip</NavLink>
+          <NavLink to="/add" onClick={close} className={linkClass}>Add journey</NavLink>
           <button onClick={toggleTheme} className={buttonClass}>
             {theme === 'light' ? 'Dark mode' : 'Light mode'}
           </button>

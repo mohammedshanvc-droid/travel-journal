@@ -73,7 +73,7 @@ export default function Home() {
           <p className="mt-8 text-sm font-semibold text-teal dark:text-marigold">
             Showing {results.length} of {trips.length} trips
           </p>
-          <div className="mt-4 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
   {results.map((trip, i) => (
     <div key={trip.id} className="motion-safe:animate-rise" style={{ animationDelay: `${i * 80}ms` }}>
       <TripCard trip={trip} />
@@ -85,6 +85,8 @@ export default function Home() {
         <Timeline trips={results} />
       )}
 
+
+      
       <footer className="mt-20 border-t border-teal/20 py-8 text-center text-sm opacity-70">
         🌿 Safar Diaries. keep memories 
       </footer>

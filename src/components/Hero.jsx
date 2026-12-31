@@ -52,7 +52,7 @@ export default function Hero() {
       </div>
 
       <Link to="/add" className="absolute right-4 top-4 rounded-full border border-white/50 bg-white/10 px-6 py-2 backdrop-blur-sm transition hover:bg-white/30 active:scale-95">
-        Add a trip
+        Add a journey
       </Link>
     </section>
   )

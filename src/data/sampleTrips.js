@@ -17,4 +17,8 @@ export const sampleTrips = [
     'We saw the Gateway of India and ended each evening on Marine Drive.'),
   trip('rishikesh', 'Rafting in Rishikesh', 'Rishikesh', 'India', '2025-11-05', '2025-11-08', 'Adventure', 4,
     'We went rafting on the Ganga, crossed the hanging bridge and sat by a campfire.'),
+    trip('ooty', 'Ooty', 'Ooty', 'India', '2026-05-01', '2026-05-03', 'Mountains', 4,
+    'We rode the toy train through the hills and walked around Ooty Lake.'),
+  trip('hampi', 'Stones of Hampi', 'Hampi', 'India', '2025-12-12', '2025-12-15', 'Heritage', 5,
+    'We explored old temples and watched the sunset over the giant boulders.'),
 ]

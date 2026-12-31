@@ -22,27 +22,31 @@ export default function TripCard({ trip }) {
   }
 
   return (
-    <article className="group">
-      <Link to={`/trip/${trip.id}`} className="block overflow-hidden rounded-xl">
-        <TripImage src={trip.coverImage} alt={trip.title} className="aspect-4/3 w-full transition duration-700 group-hover:scale-105" />
-      </Link>
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-teal/25 bg-white shadow-sm transition hover:border-teal hover:shadow-lg dark:bg-white/10">
+  <Link to={`/trip/${trip.id}`} className="block overflow-hidden">
+    <TripImage src={trip.coverImage} alt={trip.title} className="aspect-4/3 w-full transition duration-700 group-hover:scale-105" />
+  </Link>
 
-      <div className="mt-3 flex justify-between gap-3">
-        <h3 className="font-head text-xl">{trip.title}</h3>
-        <span className="shrink-0" aria-label={`Rated ${trip.rating} out of 5`}>★ {trip.rating}.0</span>
-      </div>
-      <p className="opacity-70">{trip.place}, {trip.country} · {trip.category}</p>
-      <p className="text-sm opacity-70">{formatDate(trip.startDate)} to {formatDate(trip.endDate)}</p>
+  <div className="flex flex-1 flex-col p-4">
+    <div className="flex justify-between gap-3">
+      <h3 className="font-head text-xl">{trip.title}</h3>
+      <span className="shrink-0" aria-label={`Rated ${trip.rating} out of 5`}>★ {trip.rating}.0</span>
+    </div>
+    <p className="opacity-70">{trip.place}, {trip.country} · {trip.category}</p>
+    <p className="text-sm opacity-70">{formatDate(trip.startDate)} to {formatDate(trip.endDate)}</p>
 
-      <div className="mt-3 flex gap-5 border-t border-teal/20 pt-3 text-sm font-semibold">
+    <div className="mt-auto pt-4">
+      <div className="flex gap-5 border-t border-teal/20 pt-3 text-sm font-semibold">
         <Link to={`/trip/${trip.id}`} className={`${action} text-teal dark:text-marigold`}>View</Link>
         <Link to={`/edit/${trip.id}`} className={action}>Edit</Link>
         <button onClick={() => setConfirming(true)} className={`${action} ml-auto text-red-600 dark:text-red-300`}>Delete</button>
       </div>
+    </div>
+  </div>
 
-      {confirming && (
-        <Modal message={`Delete "${trip.title}"?`} onConfirm={handleDelete} onCancel={() => setConfirming(false)} />
-      )}
-    </article>
+  {confirming && (
+    <Modal message={`Delete "${trip.title}"?`} onConfirm={handleDelete} onCancel={() => setConfirming(false)} />
+  )}
+</article>
   )
 }
