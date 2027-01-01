@@ -57,7 +57,7 @@ export default function TripDetails() {
           </div>
         ))}
       </dl>
--
+
       <section className={`${card} mt-6 md:p-10`}>
         <h2 className="font-head text-2xl">The story</h2>
         <p className="mt-3 max-w-3xl text-lg leading-relaxed whitespace-pre-line">{trip.story}</p>
