@@ -93,30 +93,6 @@ src/
 public/images/  banner, trip and popular place photos
 ```
 
-## Design sketches
-
-| Home | Details | Form |
-|---|---|---|
-| ![Home sketch](docs/sketches/home.jpg) | ![Details sketch](docs/sketches/details.jpg) | ![Form sketch](docs/sketches/form.jpg) |
-
-## Screenshots
-
-### Desktop
-
-| Page | Light | Dark |
-|---|---|---|
-| Home | ![Home light](docs/screenshots/home-desktop-light.png) | ![Home dark](docs/screenshots/home-desktop-dark.png) |
-| Details | ![Details light](docs/screenshots/details-desktop-light.png) | ![Details dark](docs/screenshots/details-desktop-dark.png) |
-| Form | ![Form light](docs/screenshots/form-desktop-light.png) | ![Form dark](docs/screenshots/form-desktop-dark.png) |
-
-### Mobile
-
-| Page | Light | Dark |
-|---|---|---|
-| Home | ![Home light](docs/screenshots/home-mobile-light.png) | ![Home dark](docs/screenshots/home-mobile-dark.png) |
-| Details | ![Details light](docs/screenshots/details-mobile-light.png) | ![Details dark](docs/screenshots/details-mobile-dark.png) |
-| Form | ![Form light](docs/screenshots/form-mobile-light.png) | ![Form dark](docs/screenshots/form-mobile-dark.png) |
-
 ## Note
 
 Data is kept in memory, as the project uses no backend or database. Added and edited trips reset when the page is refreshed.
